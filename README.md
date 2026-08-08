@@ -94,6 +94,6 @@ line — the last of which would mean the run took some other path, such as a `p
 
 ## Related issues
 
-Neighbour: https://github.com/compoundingtech/st2/issues/200 · closed precursor: #151 / #152
-
-<!-- filled in after filing -->
+- Filed as https://github.com/compoundingtech/st2/issues/206
+- Neighbour, a different defect: https://github.com/compoundingtech/st2/issues/200
+- Closed precursor, the archived case arm 1 shows working: #151 / #152
