@@ -14,7 +14,6 @@ set -euo pipefail
 
 NBSP=$' '  # Claude renders its composer prompt as U+276F + U+00A0
 RULE="$(printf '─%.0s' {1..80})"
-RECOVERY_POKE='[DING] unread st2 messages remain; check your inbox'
 
 monotonic_ms() { awk '{ printf "%.0f\n", $1 * 1000 }' /proc/uptime; }
 
@@ -90,6 +89,7 @@ shim_main() {
   local operation="${1:-unknown}" kind='other' has_return='no' argument status
   if [[ "$*" == *"$REPRO_HEAD_NONCE"* ]]; then kind='head'; fi
   if [[ "$*" == *"$REPRO_LATER_NONCE"* ]]; then kind='later'; fi
+  # The distinctive middle of st2's RECOVERY_POKE, matched as a substring of the pasted payload.
   if [[ "$*" == *'unread st2 messages remain'* ]]; then kind='recovery'; fi
   for argument in "$@"; do
     if [[ "$argument" == 'key:return' ]]; then has_return='yes'; fi
